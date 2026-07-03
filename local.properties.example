@@ -1,0 +1,14 @@
+# Copiá este archivo a `local.properties` y completá los valores.
+# `local.properties` está gitignoreado: NUNCA se sube (contiene la ruta del SDK y las API keys).
+
+# Ruta del Android SDK. Android Studio suele autogenerarla al abrir el proyecto.
+#   Windows:  C:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+#   macOS:    /Users/TU_USUARIO/Library/Android/sdk
+#   Linux:    /home/TU_USUARIO/Android/Sdk
+sdk.dir=C:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+
+# API key del LLM (requerida en runtime; la app la usa para razonar).
+ANTHROPIC_API_KEY=
+
+# Voz neuronal para el TTS (opcional). Sin ella, la app usa la voz del sistema.
+ELEVENLABS_API_KEY=

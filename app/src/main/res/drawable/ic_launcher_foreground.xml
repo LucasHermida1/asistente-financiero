@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frente del ícono: un signo "$" blanco centrado en la zona segura. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="1.6" android:scaleY="1.6" android:pivotX="54" android:pivotY="54">
+        <path
+            android:fillColor="#C9A24A"
+            android:pathData="M52,32 h4 v6 h2 a10,10 0 0 1 0,20 h-8 a4,4 0 0 0 0,8 h12 v6 h-6 v6 h-4 v-6 h-2 a10,10 0 0 1 0,-20 h8 a4,4 0 0 0 0,-8 h-12 v-6 h6 z" />
+    </group>
+</vector>

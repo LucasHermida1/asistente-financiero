@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base OSCURO (esmoquin). Pinta las barras del sistema y el fondo de
+         la ventana en ónix para que no haya flash blanco al abrir y la status
+         bar combine con la app. La UI real la dibuja Compose. -->
+    <style name="Theme.Asistente" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0A0A0C</item>
+        <item name="android:navigationBarColor">#0A0A0C</item>
+        <item name="android:windowBackground">#0A0A0C</item>
+    </style>
+</resources>

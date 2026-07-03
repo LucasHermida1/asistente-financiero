@@ -1,0 +1,34 @@
+# Archivos que NO van al control de versiones.
+
+# === SECRETOS / local ===
+# local.properties tiene la ruta del SDK y las API keys (del servicio de IA y de voz).
+# NUNCA se sube. (OJO: git no admite comentarios al final de una línea de patrón,
+# por eso van en líneas aparte.)
+/local.properties
+*.keystore
+*.jks
+secrets.properties
+keystore.properties
+
+# === Gradle / build ===
+.gradle/
+.kotlin/
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+
+# === Otros ===
+.DS_Store
+*.apk
+*.aab
+local.properties
+
+# Archivo de contexto para asistentes de IA (uso local, no se publica).
+CLAUDE.md

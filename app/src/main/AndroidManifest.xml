@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet: para llamar a la API del servicio de IA. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Micrófono: para el reconocimiento de voz nativo. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Necesario en algunos equipos para enganchar el Visualizer a la voz de
+         Asistente (el orbe reactivo). Es permiso "normal": se concede solo. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- RECORDATORIOS (notificaciones locales):
+         - POST_NOTIFICATIONS: postear notis (Android 13+, se pide en runtime).
+         - USE_EXACT_ALARM (33+) / SCHEDULE_EXACT_ALARM (31-32): disparar exacto a la hora pactada.
+           USE_EXACT_ALARM se auto-concede en apps de recordatorio; el otro cubre 31-32.
+         - RECEIVE_BOOT_COMPLETED: reprogramar las alarmas tras reiniciar el teléfono (se borran). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Android 11+ (package visibility): hay que declarar que vamos a usar el
+         servicio de reconocimiento de voz del sistema, si no SpeechRecognizer
+         no lo "ve" y isRecognitionAvailable() puede dar false. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <!-- SEGURIDAD:
+         - allowBackup=false: la base de datos tiene dinero; NO se respalda a la nube ni
+           se deja extraer por `adb backup`. Cierra la fuga de datos financieros. (La
+           transferencia local a tu propio teléfono nuevo via Smart Switch sigue andando.)
+         - usesCleartextTraffic=false: prohíbe explícitamente tráfico sin TLS (todo va HTTPS). -->
+    <application
+        android:name=".AsistenteApp"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Asistente">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.Asistente">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Receiver de las alarmas de recordatorio (lo dispara nuestra propia PendingIntent). -->
+        <receiver
+            android:name=".notif.RecordatorioReceiver"
+            android:exported="false" />
+
+        <!-- Reprograma las alarmas al reiniciar el teléfono (las alarmas no sobreviven el reboot). -->
+        <receiver
+            android:name=".notif.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
